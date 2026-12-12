@@ -21,6 +21,7 @@ export default function App() {
           taches enregistrées : {tasks.length}
         </p>
 
+            // ceci est juste un petit pour voir la liste des tache, verifier aussi le local storage
         <p>
           {
             tasks.map((task) => (
