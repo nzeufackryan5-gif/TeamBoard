@@ -1,8 +1,15 @@
+import { useState } from 'react';
 import TaskForm from './components/TaskForm';
 import { useTasks } from './hooks/useTasks';
+import SearchBar from './components/SearchBar';
 
 export default function App() {
   const { tasks, addTask } = useTasks();
+  const [searchQuery, setSearchQuery] = useState('')
+
+  const normalizedQuery = searchQuery.trim().toLowerCase() 
+  const filteredTasks = normalizedQuery ? 
+      tasks.filter((task) => task.title.toLowerCase().includes(normalizedQuery)) : tasks
 
   return (
     <div className="app-container">
@@ -16,26 +23,35 @@ export default function App() {
         <TaskForm 
           onAddTask={addTask}
         />
+        <SearchBar
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+        />
 
         <p>
-          taches enregistrées : {tasks.length}
+          taches enregistrées : {filteredTasks.length}
         </p>
+           
+           
 
-            // ceci est juste un petit pour voir la liste des tache, verifier aussi le local storage
-        <p>
+        
           {
-            tasks.map((task) => (
+            filteredTasks.length === 0 && normalizedQuery ? (
+              <p className='search-empty'>
+                  Aucune tahce ne correspond à "{searchQuery}"
+              </p>
+            ) : (
               <ul>
-                <li> 
-                  {task.title}
-                </li>
-                <li>
-                  {task.createdAt}
-                </li>
+                {
+                  filteredTasks.map((task) => (
+                    <li key={task.title}>
+                      {task.title}
+                    </li>
+                  ))
+                }
               </ul>
-            ))
+            )
           }
-        </p>
 
       </main>
     </div>
